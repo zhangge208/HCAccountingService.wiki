@@ -4,6 +4,12 @@
 
 [开始连接数据库](https://github.com/zhangge208/HCAccountingService/wiki/%E5%BC%80%E5%A7%8B%E8%BF%9E%E6%8E%A5%E6%95%B0%E6%8D%AE%E5%BA%93)
 
+[项目代码结构与数据模型转换](https://github.com/zhangge208/HCAccountingService/wiki/%E9%A1%B9%E7%9B%AE%E4%BB%A3%E7%A0%81%E7%BB%93%E6%9E%84%E4%B8%8E%E6%95%B0%E6%8D%AE%E6%A8%A1%E5%9E%8B%E8%BD%AC%E6%8D%A2)
+
+[API 接口设计](https://github.com/zhangge208/HCAccountingService/wiki/API-%E6%8E%A5%E5%8F%A3%E8%AE%BE%E8%AE%A1)
+
+[异常处理](https://github.com/zhangge208/HCAccountingService/wiki/%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86)
+
 [单元测试](https://github.com/zhangge208/HCAccountingService/wiki/%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95)
 
 [代码质量保证插件](https://github.com/zhangge208/HCAccountingService/wiki/%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F%E4%BF%9D%E8%AF%81%E6%8F%92%E4%BB%B6)
@@ -11,5 +17,7 @@
 [使用 Swagger创建API文档](https://github.com/zhangge208/HCAccountingService/wiki/%E4%BD%BF%E7%94%A8-Swagger%E5%88%9B%E5%BB%BAAPI%E6%96%87%E6%A1%A3)
 
 ## 登录功能实现 ##
+
+[加盐加密实现机制](https://github.com/zhangge208/HCAccountingService/wiki/%E5%8A%A0%E7%9B%90%E5%8A%A0%E5%AF%86%E5%AE%9E%E7%8E%B0%E6%9C%BA%E5%88%B6)
 
 ## 记账业务功能实现 ##
