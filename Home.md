@@ -20,6 +20,8 @@ Welcome to the HCAccountingService wiki!
 
 ## 登录功能实现 ##
 
+[利用Shiro实现登录功能](https://github.com/zhangge208/HCAccountingService/wiki/%E5%88%A9%E7%94%A8Shiro%E5%AE%9E%E7%8E%B0%E7%99%BB%E5%BD%95%E5%8A%9F%E8%83%BD)
+
 [加盐加密实现机制](https://github.com/zhangge208/HCAccountingService/wiki/%E5%8A%A0%E7%9B%90%E5%8A%A0%E5%AF%86%E5%AE%9E%E7%8E%B0%E6%9C%BA%E5%88%B6)
 
 ## 记账业务功能实现 ##
