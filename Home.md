@@ -10,6 +10,7 @@ Welcome to the HCAccountingService wiki!
 
 [API 接口设计](https://github.com/zhangge208/HCAccountingService/wiki/API-%E6%8E%A5%E5%8F%A3%E8%AE%BE%E8%AE%A1)
 
+[异常处理](https://github.com/zhangge208/HCAccountingService/wiki/%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86)
 
 [单元测试](https://github.com/zhangge208/HCAccountingService/wiki/%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95)
 
@@ -19,6 +20,7 @@ Welcome to the HCAccountingService wiki!
 
 ## 登录功能实现 ##
 
+[加盐加密实现机制](https://github.com/zhangge208/HCAccountingService/wiki/%E5%8A%A0%E7%9B%90%E5%8A%A0%E5%AF%86%E5%AE%9E%E7%8E%B0%E6%9C%BA%E5%88%B6)
 
 ## 记账业务功能实现 ##
 
