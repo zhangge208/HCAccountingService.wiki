@@ -166,9 +166,9 @@ INSERT INTO test VALUES (1, 'Tom');
 | :--------------------------------- | :--------------------------------- |
 | 设置事务隔离级别为READ UNCOMMITTED | 设置事务隔离级别为READ UNCOMMITTED |
 | 开始事务A：begin;                  |                                    |
-| insert into test values (2);       |                                    |
+| insert into test values (2, 'LaoWang');       |                                    |
 | select * from test;                |                                    |
-|                                    | 开始事务A：begin;                  |
+|                                    | 开始事务B：begin;                  |
 |                                    | select * from test;                |
 
 
