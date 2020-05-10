@@ -131,7 +131,7 @@ INSERT INTO test VALUES (1, 'Tom');
 
 ### READ UNCOMMITTED（读未提交）
 
-- 在READ UNCOMMITTED隔离级别，事务中的修改即使没有提及，对其他事务也是可见的。
+- 在READ UNCOMMITTED隔离级别，事务中的修改即使没有提交，对其他事务也是可见的。
 - 事务可以读取到未提交的数据，此现象也称之为**脏读**
 - READ UNCOMMITTED这种级别一般都不会使用，而且任何操作都不会加锁
 
@@ -162,7 +162,7 @@ INSERT INTO test VALUES (1, 'Tom');
 
 
 
-| 事务A                              | 事务B                              |
+| Console 1                           | Console 2                             |
 | :--------------------------------- | :--------------------------------- |
 | 设置事务隔离级别为READ UNCOMMITTED | 设置事务隔离级别为READ UNCOMMITTED |
 | 开始事务A：begin;                  |                                    |
