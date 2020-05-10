@@ -1,3 +1,4 @@
+[toc]
 ## 事务初探
 
 ### 为啥要引入事务
@@ -49,4 +50,11 @@ Refer: https://dev.mysql.com/doc/refman/5.7/en/innodb-transaction-isolation-leve
 | 已提交读（Read committed）   | 不可能             | 可能                             | 可能                 |
 | 可重复读（Repeatable read）  | 不可能             | 不可能                           | 可能                 |
 | 可串行化（Serializable ）    | 不可能             | 不可能                           | 不可能               |
+
+
+## Spring事务抽象
+
+## 如何在项目中使用Spring事务管理
+
+## Spring中的事务传播
 
