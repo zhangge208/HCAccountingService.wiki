@@ -308,8 +308,6 @@ MySQL使用next-key lock + MVVC解决幻读问题： https://dev.mysql.com/doc/r
 
 **实验步骤**
 
-**实验步骤**
-
 1. 开启两个mysql终端，查看并设置当前session事务隔离级别为SERIALIZABLE
 
    ```sql
