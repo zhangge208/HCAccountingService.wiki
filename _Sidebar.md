@@ -21,3 +21,8 @@
 [加盐加密实现机制](https://github.com/zhangge208/HCAccountingService/wiki/%E5%8A%A0%E7%9B%90%E5%8A%A0%E5%AF%86%E5%AE%9E%E7%8E%B0%E6%9C%BA%E5%88%B6)
 
 ## 记账业务功能实现 ##
+
+
+## 事务 ##
+
+## 缓存 ##
