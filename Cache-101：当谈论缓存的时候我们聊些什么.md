@@ -80,6 +80,8 @@
 
 ### Cache Aside Pattern
 
+[新图片](images／why_not_update_cache.png)
+
 ### Read/Write Through Pattern
 
 ### Write Back Pattern
