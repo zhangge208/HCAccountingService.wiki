@@ -192,7 +192,7 @@ JDK动态代理使⽤⽅法
 ```java
 @Override
 public void batchInsertRecordTagMapping(List<Tag> tags, Long recordId) {
-    //throw new RuntimeException("Throw exception after insertRecord.");
+    throw new RuntimeException("Throw exception after insertRecord.");
 }
 ```
 
@@ -237,7 +237,7 @@ select * from hcas_record_tag_mapping where record_id = 22;
 ```java
 @Override
 public void batchInsertRecordTagMapping(List<Tag> tags, Long recordId) {
-    //throw new RuntimeException("Throw exception after insertRecord.");
+    throw new RuntimeException("Throw exception after insertRecord.");
 }
 ```
 
