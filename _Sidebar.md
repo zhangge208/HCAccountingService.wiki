@@ -25,6 +25,6 @@
 
 ## 事务 ##
 
-[事务初探](https://github.com/zhangge208/HCAccountingService/wiki/%E4%BA%8B%E5%8A%A1%E5%88%9D%E6%8E%A2%E4%B8%8EMySQL%E4%BA%8B%E5%8A%A1%E9%9A%94%E7%A6%BB%E7%BA%A7%E5%88%AB%E8%AF%A6%E8%A7%A3)
+[事务初探与MySQL事务隔离级别详解](https://github.com/zhangge208/HCAccountingService/wiki/%E4%BA%8B%E5%8A%A1%E5%88%9D%E6%8E%A2%E4%B8%8EMySQL%E4%BA%8B%E5%8A%A1%E9%9A%94%E7%A6%BB%E7%BA%A7%E5%88%AB%E8%AF%A6%E8%A7%A3)
 
 ## 缓存 ##
