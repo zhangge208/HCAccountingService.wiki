@@ -51,10 +51,5 @@ try {
 
 - Spring 的声明式事务功能更是提供了简洁的事务配置方式
 - 大多数Spring Boot 项目只需要在方法上标记 @Transactional 注解即可一键开启方法的事务配置
+- Spring事务本质还是数据库对事务的支持，数据库不支持数据，Spring就无法提供事务功能
 
-
-
-![](https://docs.spring.io/spring/docs/4.2.x/spring-framework-reference/html/images/tx.png)
-
-
-## Spring事务抽象核心接口 ##
