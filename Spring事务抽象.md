@@ -146,7 +146,7 @@ public interface TransactionStatus extends TransactionExecution, SavepointManage
 ```
 
 ### 声明式事务
-
+#### 做法
 使用@Transactional注解表明需要事务支持,基于AOP实现
 ```java
 @Transactional
@@ -155,10 +155,20 @@ public void doSomething(Long  id, String name) {
 }
 ```
 
-基本原理：
+#### 基本原理
 1. 在相关的类和方法上加上@Transactional表明需要事务支持
 2. Spring启动时生成相关的bean，扫描带有@Transactional的类和方法并为这些类和方法生成代理，并根据@Transaction的相关参数进行相关配置注入，在代理中实现开启正常提交事务和异常回滚事务的操作
 3. 以MySQL为例，真正的数据库层事务提交和回滚是通过binlog/redo log实现
 
 ![Spring Transaction](https://docs.spring.io/spring/docs/current/spring-framework-reference/images/tx.png)
 
+**补充：AOP代理简介**
+
+AOP的两种实现：
+1. JDK动态代理：代理对象必须实现接口，利用反射机制生成一个实现代理接口的匿名类
+2. Cglib代理：字节码生成库，不需要有接口，为了解决接口依赖的代理问题，对代理对象类的class文件加载进来，通过修改其字节码生成子类来处理
+
+JDK动态代理使⽤⽅法
+1. 提供⼀个基础的接口，作为被调⽤类型和代理类之间的统⼀入口
+2. 实现InvocationHandler，对代理对象⽅法的调⽤，会被分派到其invoke ⽅法来真正实现调⽤
+3. 通过 Proxy类，调⽤其newProxyInstance ⽅法，⽣成⼀个实现了相应基础接口的代理类实例
