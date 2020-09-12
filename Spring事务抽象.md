@@ -52,7 +52,8 @@ try {
 - 大多数Spring Boot 项目只需要在方法上标记 @Transactional注解即可一键开启方法的事务配置
 - Spring事务本质还是数据库对事务的支持，数据库不支持事务，Spring就无法提供事务功能
 
-## Spring 事务原理详解
+## Spring事务抽象原理详解
+Spring的事务抽象是用统一的抽象来处理不同数据访问技术的事务处理，帮助我们开启事务和关闭事务
 
 ### 事务抽象的核心接口
 
@@ -157,7 +158,7 @@ public void doSomething(Long  id, String name) {
 
 #### 基本原理
 1. 在相关的类和方法上加上@Transactional表明需要事务支持
-2. Spring启动时生成相关的bean，扫描带有@Transactional的类和方法并为这些类和方法生成代理，并根据@Transaction的相关参数进行相关配置注入，在代理中实现开启正常提交事务和异常回滚事务的操作
+2. Spring启动时生成相关的bean，扫描带有@Transactional的类和方法并为这些类和方法生成代理，AOP与事务性元数据的组合产生了一个AOP代理，该代理将TransactionInterceptor与适当的TransactionManager实现结合使用，并根据@Transaction的相关参数进行相关配置注入，在代理中实现开启正常提交事务和异常回滚事务的操作
 3. 以MySQL为例，真正的数据库层事务提交和回滚是通过binlog/redo log实现
 
 ![Spring Transaction](https://docs.spring.io/spring/docs/current/spring-framework-reference/images/tx.png)
