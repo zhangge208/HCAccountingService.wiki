@@ -174,4 +174,104 @@ JDK动态代理使⽤⽅法
 2. 实现InvocationHandler，对代理对象⽅法的调⽤，会被分派到其invoke ⽅法来真正实现调⽤
 3. 通过 Proxy类，调⽤其newProxyInstance ⽅法，⽣成⼀个实现了相应基础接口的代理类实例
 
+## 在SpringBoot中使用声明式事务
+
+### 基本用法
+
+在SpringBoot中使用声明式事务只需两步：
+
+1. 在Application上加@EnableTransactionManagement
+
+2. 在对应想开启事务管理的类或方法上添加@Transactional注解
+
+
+#### 实验1：不加@Transactional
+
+1. 修改RecordTagMappingDaoImpl中的batchInsertRecordTagMapping方法,使其直接抛异常
+
+```java
+@Override
+public void batchInsertRecordTagMapping(List<Tag> tags, Long recordId) {
+    //throw new RuntimeException("Throw exception after insertRecord.");
+}
+```
+
+2. 创建一条新记录
+
+```json
+POST http://localhost:8080/v1.0/records
+{
+    "userId": 2,
+    "amount": 10000.5,
+    "note": "testing transaction",
+    "category": "INCOME",
+    "tagList": [
+        {
+            "id": 2
+        },
+                {
+            "id": 6
+        }
+    ]
+}
+```
+
+3. 查询数据库`hcas_record`表，可以观察到有新条目插入
+
+```sql
+select * from hcas_record where user_id = 2;
+```
+
+4. 用`hcas_record`里面新条目的`record_id` (我们的上一条结果record id为22）查询`hcas_record_tag_mapping`，发现并没有任何新条目产生（因为抛异常了，没有插入是正常行为）
+
+```sql
+select * from hcas_record_tag_mapping where record_id = 22;
+```
+
+**结论：当执行两个sql中出错时，没有@Transactional会产生脏数据**
+
+#### 实验2：加@Transactional
+
+1. 修改RecordTagMappingDaoImpl中的batchInsertRecordTagMapping方法,使其直接抛异常
+
+```java
+@Override
+public void batchInsertRecordTagMapping(List<Tag> tags, Long recordId) {
+    //throw new RuntimeException("Throw exception after insertRecord.");
+}
+```
+
+2. 创建一条新记录
+
+```json
+POST http://localhost:8080/v1.0/records
+{
+    "userId": 2,
+    "amount": 10000.5,
+    "note": "testing transaction",
+    "category": "INCOME",
+    "tagList": [
+        {
+            "id": 2
+        },
+                {
+            "id": 6
+        }
+    ]
+}
+```
+
+3. 查询数据库`hcas_record`表，可以观察到没有新条目插入
+
+```sql
+select * from hcas_record where user_id = 2;
+```
+
+4. 查询`hcas_record_tag_mapping`，发现也没有任何新条目产生（因为抛异常了，没有插入是正常行为）
+
+```sql
+select * from hcas_record_tag_mapping where record_id = 22;
+```
+
+**结论：当执行两个sql中出错时，有@Transactional不会产生脏数据即使第一条sql可以正常执行**
 
