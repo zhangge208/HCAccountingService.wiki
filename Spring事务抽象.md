@@ -6,7 +6,7 @@
 ```java
 Connection connection;
 try {
-		//1.加载数据库驱动程序
+    //1.加载数据库驱动程序
     Class.forName("com.mysql.jdbc.Driver");
     //2.获得数据库连接
     connection = DriverManager.getConnection(url, username, password);
