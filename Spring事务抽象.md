@@ -88,15 +88,13 @@ DataSourceTransactionManager, HibernateTransactionManager, JtaTransactionManager
 @Configuration
 public TransactionManagerConfiguration {
     @Bean
-		public PlatformTransactionManager transactionManager(@Qualifier("defaultDatasource") DataSource datasource){
-				JpaTransactionManager transactionManager = new JpaTransactionManager();
-    		transactionManager.setDataSource(datasource);
-    		return transactionManager;
-		}
+    public PlatformTransactionManager transactionManager(@Qualifier("defaultDatasource") DataSource datasource){
+	JpaTransactionManager transactionManager = new JpaTransactionManager();
+    	transactionManager.setDataSource(datasource);
+    	return transactionManager;
+    }
 }
 ```
-
-
 
 #### TransactionDefinition
 
@@ -139,31 +137,28 @@ Spring事务的传播属性, 就是定义在存在多个事务同时存在的时
 ```java
 public interface TransactionStatus extends TransactionExecution, SavepointManager, Flushable {
 
-	/**
-	 * Return whether this transaction internally carries a savepoint,
-	 * that is, has been created as nested transaction based on a savepoint.
-	 * <p>This method is mainly here for diagnostic purposes, alongside
-	 * {@link #isNewTransaction()}. For programmatic handling of custom
-	 * savepoints, use the operations provided by {@link SavepointManager}.
-	 * @see #isNewTransaction()
-	 * @see #createSavepoint()
-	 * @see #rollbackToSavepoint(Object)
-	 * @see #releaseSavepoint(Object)
-	 */
-	boolean hasSavepoint();
+    boolean hasSavepoint();
 
-	/**
-	 * Flush the underlying session to the datastore, if applicable:
-	 * for example, all affected Hibernate/JPA sessions.
-	 * <p>This is effectively just a hint and may be a no-op if the underlying
-	 * transaction manager does not have a flush concept. A flush signal may
-	 * get applied to the primary resource or to transaction synchronizations,
-	 * depending on the underlying resource.
-	 */
-	@Override
-	void flush();
+    @Override
+    void flush();
 
 }
 ```
 
-### 
+### 声明式事务
+
+使用@Transactional注解表明需要事务支持,基于AOP实现
+```java
+@Transactional
+public void doSomething(Long  id, String name) {
+    //数据库操作
+}
+```
+
+基本原理：
+1. 在相关的类和方法上加上@Transactional表明需要事务支持
+2. Spring启动时生成相关的bean，扫描带有@Transactional的类和方法并为这些类和方法生成代理，并根据@Transaction的相关参数进行相关配置注入，在代理中实现开启正常提交事务和异常回滚事务的操作
+3. 以MySQL为例，真正的数据库层事务提交和回滚是通过binlog/redo log实现
+
+![Spring Transaction](https://docs.spring.io/spring/docs/current/spring-framework-reference/images/tx.png)
+
