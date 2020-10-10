@@ -28,3 +28,6 @@
 [事务初探与MySQL事务隔离级别详解](https://github.com/zhangge208/HCAccountingService/wiki/%E4%BA%8B%E5%8A%A1%E5%88%9D%E6%8E%A2%E4%B8%8EMySQL%E4%BA%8B%E5%8A%A1%E9%9A%94%E7%A6%BB%E7%BA%A7%E5%88%AB%E8%AF%A6%E8%A7%A3)
 
 ## 缓存 ##
+
+[Cache 101]
+(https://github.com/zhangge208/HCAccountingService/wiki/Cache-101%EF%BC%9A%E5%BD%93%E8%B0%88%E8%AE%BA%E7%BC%93%E5%AD%98%E7%9A%84%E6%97%B6%E5%80%99%E6%88%91%E4%BB%AC%E8%81%8A%E4%BA%9B%E4%BB%80%E4%B9%88)
