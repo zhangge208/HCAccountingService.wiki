@@ -251,8 +251,11 @@
 
 #### 示意图
 简单版：
-![write-back-simple](images/write-back-simple .png)
+
+![write-back-simple](images/write-back-simple.png)
+
 复杂版：
+
 ![write-back](images/write-back.png)
 #### 关键点
 - 核心想法：在更新数据的时候，只更新缓存，不更新数据库，缓存会异步批量更新数据库
