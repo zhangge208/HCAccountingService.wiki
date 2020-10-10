@@ -251,7 +251,7 @@
 
 #### 示意图
 简单版：
-![write-back-simple](images/write-back-simple.png)
+![write-back-simple](images/write-back-simple .png)
 复杂版：
 ![write-back](images/write-back.png)
 #### 关键点
