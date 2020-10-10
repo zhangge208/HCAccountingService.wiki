@@ -185,17 +185,11 @@
 
 ### Cache Aside Pattern
 
-![why_not_update_cache](images/why_not_update_cache.png)
-
-## 缓存读写更新模式
-
-### Cache Aside Pattern
-
 #### 一种不正确的使用姿势
 
+![cache_update_wrong_way](images/cache_update_wrong_way.png)
 #### 示意图
-
-
+![cache_aside](images/cache_aside.png)
 
 #### 关键点
 
@@ -214,7 +208,7 @@
 
 - Cache Aside Pattern为什么删掉缓存，而不是更新缓存? -> 在读写并发时，可能出现数据不一致
 
-  ![why_not_update_cache](https://github.com/zhangge208/HCAccountingService/wiki/images/why_not_update_cache.png)
+  ![why_not_update_cache](images/why_not_update_cache.png)
 
 - 缺点会出现数据不一致的情况
 
@@ -222,12 +216,10 @@
 
   解决方案：1. 加分布式锁串行化 2. 设置较短ttl让缓存较快过期
 
-
-
 ### Read/Write Through Pattern
 
 #### 示意图
-
+![rw_through](images/rw_through.png)
 #### 关键点
 
 - 设计初衷
@@ -258,9 +250,11 @@
 ### Write Behind Pattern
 
 #### 示意图
-
+简单版：
+![write-back-simple](images/write-back-simple.png)
+复杂版：
+![write-back](images/write-back.png)
 #### 关键点
-
 - 核心想法：在更新数据的时候，只更新缓存，不更新数据库，缓存会异步批量更新数据库
 - 适用场景：大量写请求，可以合并写请求的业务
 - 缺点：数据一致性差，存在数据丢失的可能
