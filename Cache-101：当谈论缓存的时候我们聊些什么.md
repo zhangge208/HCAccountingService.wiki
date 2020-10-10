@@ -185,9 +185,6 @@
 
 ### Cache Aside Pattern
 
-#### 一种不正确的使用姿势
-
-![cache_update_wrong_way](images/cache_update_wrong_way.png)
 #### 示意图
 ![cache_aside](images/cache_aside.png)
 
@@ -207,7 +204,9 @@
 - 适用场景：对数据一致性要求比较高的业务，或者是缓存数据更新比较复杂的业务，这些情况都比较适合使用 Cache Aside 模式
 
 - Cache Aside Pattern为什么删掉缓存，而不是更新缓存? -> 在读写并发时，可能出现数据不一致
-
+  一种不正确的使用姿势
+  ![cache_update_wrong_way](images/cache_update_wrong_way.png)
+  并发情况
   ![why_not_update_cache](images/why_not_update_cache.png)
 
 - 缺点会出现数据不一致的情况
