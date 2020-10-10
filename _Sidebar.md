@@ -29,3 +29,6 @@
 
 ## 缓存 ##
 [Cache 101](https://github.com/zhangge208/HCAccountingService/wiki/Cache-101%EF%BC%9A%E5%BD%93%E8%B0%88%E8%AE%BA%E7%BC%93%E5%AD%98%E7%9A%84%E6%97%B6%E5%80%99%E6%88%91%E4%BB%AC%E8%81%8A%E4%BA%9B%E4%BB%80%E4%B9%88)
+
+[Spring缓存抽象](
+https://github.com/zhangge208/HCAccountingService/wiki/Spring%E7%BC%93%E5%AD%98%E6%8A%BD%E8%B1%A1)
