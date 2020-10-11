@@ -32,3 +32,6 @@
 
 [Spring缓存抽象](
 https://github.com/zhangge208/HCAccountingService/wiki/Spring%E7%BC%93%E5%AD%98%E6%8A%BD%E8%B1%A1)
+
+[Redis 101](
+https://github.com/zhangge208/HCAccountingService/wiki/Redis-101)
