@@ -1,0 +1,116 @@
+## Redis简介
+
+- Remote dictionary server
+
+- in-memory **data structure store**
+- 提供丰富的数据结构与相关操作，Memcached 只能支持二进制字节块这一种数据类型
+- 性能强，单线程压测可以达到 10w QPS
+- 支持持久化：通过 RDB 和 AOF 文件进行的
+- 支持 Cluster 特性
+
+### Redis数据类型
+
+- string 字符串类型
+
+- list 列表类型
+
+- set 集合类型
+
+- sorted set 有序集合类型
+
+- hash 字典类型
+
+- bitmap 位图类型
+
+- geo 地理位置类型
+
+- HyperLogLog 基数统计类型
+
+### 高性能
+
+- Redis的单线程指的是Redis的网络I/O和命令处理都在核心进程中由单个线程处理完成
+
+- Redis采用IOl多路复用机制避免了潜在的网络IO阻塞
+- 除主进程外，Redis 还会 fork 子进程来进行重负载任务处理
+
+### 持久化
+
+- 快照方式:将某时刻所有数据都写入硬盘的 RDB 文件
+
+- 追加文件方式: 将所有写命令都以追加的方式写入硬盘的 AOF 文件中
+
+### 集群特性
+
+- 主从复制（Replica）
+- 数据分片（Sharding）：client端Sharding，Proxy Sharding和Redis Cluster
+
+## 本地安装启动Redis
+
+1. Docker（推荐）
+
+```sh
+0. 拉镜像
+docker pull redis:latest
+1. 启动redis server
+docker run -p 6379:6379 -d redis:latest redis-server
+docker run -p 6379:6379 --name redis -v /mydata/redis/data:/data -d redis:latest redis-server --appendonly yes --requirepass "hardcore"
+2. 查容器id
+docker ps
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                    NAMES
+b4aa0111fb8b        redis:latest        "docker-entrypoint.s…"   52 seconds ago      Up 51 seconds       0.0.0.0:6379->6379/tcp   exciting_lovelace
+
+3. 用redis-cli连接
+docker exec -ti b4aa0111fb8b redis-cli
+
+docker exec -ti redis redis-cli
+```
+
+2. 下载源码编译
+
+```sh
+wget http://download.redis.io/releases/redis-6.0.8.tar.gz
+tar xzf redis-6.0.8.tar.gz
+cd redis-6.0.8
+make
+
+# 运行服务器
+src/redis-server
+
+# 启动客户端
+src/redis-cli
+redis> set foo bar
+OK
+redis> get foo
+"bar"
+```
+
+3. 命令行安装
+
+```sh
+# Ubuntu
+sudo apt install redis-server
+# CentOS/Redhat
+yum install redis
+# Mac
+brew install redis
+```
+
+
+
+## Redis基本数据结构详解
+
+### string 字符串类型
+
+
+
+### list 列表类型
+
+### set 集合类型
+
+### sorted set 有序集合类型
+
+### hash 字典类型
+
+
+
+## SpringBoot与Redis整合
