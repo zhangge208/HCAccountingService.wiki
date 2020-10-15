@@ -108,7 +108,7 @@ key为唯一字符串作为名称标识，对于不同的数据结构来说，�
 #### 关键点
 
 - Redis最简单最基本的数据结构
-- value为字符串结构（动态字符串SDS）
+- value为字符串结构（简单动态字符串Simple Dynamic String - SDS）
 
 ```c
 struct sds {
