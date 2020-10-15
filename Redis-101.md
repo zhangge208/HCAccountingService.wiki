@@ -99,21 +99,144 @@ yum install redis
 brew install redis
 ```
 
-
-
 ## Redis基本数据结构详解
+Redis的所有数据结构均为key-value结构
+key为唯一字符串作为名称标识，对于不同的数据结构来说，只是value的结构不同而已
 
 ### string 字符串类型
+
+#### 关键点
+
+- Redis最简单最基本的数据结构
+- value为字符串结构（动态字符串SDS）
+
+```c
+struct sds {
+  int len // buf中已占用字节数
+  int free;// buf中剩余可用字节数
+  char buf[]; //字节数组
+}
+```
+
+- 空间预分配：字符串长度小于 1MB 时按所需长度的 2 倍来分配，超过 1MB则按照每次额外增加 1MB 的容量来预分配。
+
+#### 常用命令练习
+
+1. 设置和获取key-value
+
+```shell
+# 设置
+> set server:name "HCAccountingService"
+OK
+# 获取
+> get server:name
+# 判断是否存在
+> exists server:name
+(integer) 1
+# 删除
+> del server:name
+(integer) 1
+# 批量设置
+mset k1 v1 k2 v2
+# 批量获取
+mget k1 k2
+
+# setnx:不存在key时插入，若存在则什么都不做
+> setnx k3 hello
+(integer) 1
+> get k3
+"hello"
+> setnx k3 world
+(integer) 0 # k3已经有了不能再创建了
+> get k3
+"hello"
+```
+
+2. 设置过期时间
+
+```shell
+> set name hardcore
+# 3s后过期
+> expire name 3
+> get name
+(nil)
+
+# 利用setex： setex = set + expire
+> setex name 5 hello 
+
+> set name world ex 5
+```
+
+3.特殊操作：计数
+
+如果 value 是一个整数可以进行自增操作
+
+```shell
+> set count 5
+OK
+> incr count
+(integer) 6
+> incrby count 4
+(integer) 10
+> incrby count -3
+(integer) 7
+```
 
 
 
 ### list 列表类型
+
+#### 关键点
+
+- 相当于Java中的 **LinkedList**
+
+```c
+/* Node, List, and Iterator are the only data structures used currently. */
+
+typedef struct listNode {
+    struct listNode *prev;
+    struct listNode *next;
+    void *value;
+} listNode;
+
+typedef struct listIter {
+    listNode *next;
+    int direction;
+} listIter;
+
+typedef struct list {
+    listNode *head;
+    listNode *tail;
+    void *(*dup)(void *ptr);
+    void (*free)(void *ptr);
+    int (*match)(void *ptr, void *key);
+    unsigned long len;
+} list;
+```
+
+
+
+#### 常用命令练习
+
+设置和获取key-value
+
+```shell
+
+```
+
+list 实现队列
+
+list 实现栈
+
+
 
 ### set 集合类型
 
 ### sorted set 有序集合类型
 
 ### hash 字典类型
+
+
 
 
 
