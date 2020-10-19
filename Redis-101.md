@@ -346,6 +346,78 @@ GenericJackson2JsonRedisSerializer
     }
 ```
 
+### 彩蛋：利用RedisTemplate对外提供缓存服务
+
+```java
+public interface CacheManager {
+    /**
+     * Get the cached value by the specific key.
+     * @param key the specific key.
+     * @return the cached value.
+     */
+    Object getValue(String key);
+
+    /**
+     * Set the key-value entry into cache.
+     * @param key the key of cache entry.
+     * @param value the value of cache entry.
+     */
+    void setValue(String key, Object value);
+
+    /**
+     * Set the key-value entry into cache.
+     * @param key the key of cache entry.
+     * @param value the value of cache entry.
+     * @param timeout the key expiration timeout.
+     * @param unit must not be {@literal null}.
+     */
+    void setValueWithTtl(String key, Object value, long timeout, TimeUnit unit);
+
+    /**
+     * Delete the value by the specific key.
+     * @param key the specific key.
+     */
+    void delByKey(String key);
+
+}
+```
+
+```java
+@Service
+@Slf4j
+public class CacheManagerImpl implements CacheManager {
+
+    private final RedisTemplate<String, Object> redisTemplate;
+
+    public CacheManagerImpl(RedisTemplate<String, Object> redisTemplate) {
+        this.redisTemplate = redisTemplate;
+    }
+
+    @Override
+    public Object getValue(String key) {
+        val value = redisTemplate.opsForValue().get(key);
+        log.debug("From redis - key: {}, value: {}", key, value);
+        return value;
+    }
+
+    @Override
+    public void setValue(String key, Object value) {
+        redisTemplate.opsForValue().set(key, value);
+    }
+
+    @Override
+    public void setValueWithTtl(String key, Object value, long timeout, TimeUnit unit) {
+        redisTemplate.opsForValue().set(key, value, 1, TimeUnit.MINUTES);
+    }
+
+    @Override
+    public void delByKey(String key) {
+        redisTemplate.delete(key);
+    }
+}
+```
+
+
 
 
 
