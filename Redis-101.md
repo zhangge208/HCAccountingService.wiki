@@ -238,6 +238,114 @@ list 实现栈
 
 
 
-
-
 ## SpringBoot与Redis整合
+### 基本使用
+1. 添加相应依赖
+
+```xml
+<!-- spring boot redis support -->
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-data-redis</artifactId>
+</dependency>
+```
+
+2. 添加相应配置
+
+application.yml
+
+```yaml
+  cache:
+    type: redis
+    redis:
+      time-to-live: 5s
+
+  redis:
+    database: 0
+    host: localhost
+    port: 6379
+```
+
+RedisConfig.java
+
+```java
+@Configuration
+@EnableCaching
+public class RedisConfig {
+
+    /**
+     * Bean for redis cache manager.
+     *
+     * @param redisConnectionFactory redis connection factory.
+     * @return redis cache manager.
+     */
+    @Bean
+    public RedisCacheManager cacheManager(RedisConnectionFactory redisConnectionFactory) {
+				return RedisCacheManager.create(redisConnectionFactory);
+    }
+}
+```
+
+3. 测试
+连接redis可以看到对应缓存数据已经写入Redis
+
+### 序列化问题
+如果要想在redis里面存放成json格式怎么办？
+
+#### RedisTemplate介绍
+
+- Operation接口
+ValueOperations：简单K-V操作
+SetOperations：set类型数据操作
+ZSetOperations：zset类型数据操作
+HashOperations：针对map类型的数据操作
+ListOperations：针对list类型的数据操作
+
+- 绑定key的事务操作封装接口
+BoundValueOperations
+BoundSetOperations
+BoundListOperations
+BoundSetOperations
+BoundHashOperations
+
+- RedisSerializer序列化策略 
+StringRedisSerializer
+JdkSerializationRedisSerializer
+OxmSerializer
+JacksonJsonRedisSerializer
+GenericJackson2JsonRedisSerializer
+
+#### 改造实战
+研究auto configuration代码后发现我们对于value的序列化在使用JdkSerializationRedisSerializer，需要变成GenericJackson2JsonRedisSerializer
+
+在RedisConfig里面添加CacheManager Bean
+
+```java
+    private static final Duration TTL = Duration.ofSeconds(60);
+    /**
+     * Bean for redis cache manager.
+     *
+     * @param redisConnectionFactory redis connection factory.
+     * @return redis cache manager.
+     */
+    @Bean
+    public RedisCacheManager cacheManager(RedisConnectionFactory redisConnectionFactory) {
+        //return RedisCacheManager.create(redisConnectionFactory);
+
+        val genericJackson2JsonRedisSerializer = new GenericJackson2JsonRedisSerializer();
+        StringRedisSerializer stringRedisSerializer = new StringRedisSerializer();
+
+        RedisCacheConfiguration config = RedisCacheConfiguration.defaultCacheConfig();
+        RedisCacheConfiguration redisCacheConfiguration = config
+            .serializeKeysWith(RedisSerializationContext.SerializationPair
+                                   .fromSerializer(stringRedisSerializer))
+            .serializeValuesWith(RedisSerializationContext.SerializationPair
+                                     .fromSerializer(genericJackson2JsonRedisSerializer))
+            .entryTtl(TTL);
+        return RedisCacheManager.builder(redisConnectionFactory).cacheDefaults(redisCacheConfiguration).build();
+    }
+```
+
+
+
+
