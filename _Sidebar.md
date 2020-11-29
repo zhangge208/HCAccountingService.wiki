@@ -35,3 +35,5 @@ https://github.com/zhangge208/HCAccountingService/wiki/Spring%E7%BC%93%E5%AD%98%
 
 [Redis 101](
 https://github.com/zhangge208/HCAccountingService/wiki/Redis-101)
+
+[系统监控](https://github.com/zhangge208/HCAccountingService/wiki/%E7%B3%BB%E7%BB%9F%E7%9B%91%E6%8E%A7)
